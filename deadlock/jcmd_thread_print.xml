@@ -1,0 +1,132 @@
+2026-04-18 18:00:52
+Full thread dump OpenJDK 64-Bit Server VM (17.0.14+7-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000600001944400, length=14, elements={
+0x000000014d837600, 0x000000014c80c000, 0x000000014c80a400, 0x000000014c811200,
+0x000000014c811800, 0x000000014c813600, 0x000000014d00a600, 0x000000014c813c00,
+0x000000014d973800, 0x000000014c814c00, 0x000000014c823000, 0x000000014c815e00,
+0x000000014c823600, 0x000000013d808800
+}
+
+"main" #1 prio=5 os_prio=31 cpu=21.64ms elapsed=232.27s allocated=181K defined_classes=8 tid=0x000000014d837600 nid=0x2403 in Object.wait()  [0x000000016d2fe000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.14/Native Method)
+	- waiting on <0x000000052f81a690> (a java.lang.Thread)
+	at java.lang.Thread.join(java.base@17.0.14/Thread.java:1313)
+	- locked <0x000000052f81a690> (a java.lang.Thread)
+	at java.lang.Thread.join(java.base@17.0.14/Thread.java:1381)
+	at DeadlockDemo.main(DeadlockDemo.java:30)
+
+"Reference Handler" #2 daemon prio=10 os_prio=31 cpu=0.07ms elapsed=232.26s allocated=0B defined_classes=0 tid=0x000000014c80c000 nid=0x7b03 waiting on condition  [0x000000016e152000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@17.0.14/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@17.0.14/Reference.java:253)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@17.0.14/Reference.java:215)
+
+"Finalizer" #3 daemon prio=8 os_prio=31 cpu=0.09ms elapsed=232.26s allocated=32B defined_classes=0 tid=0x000000014c80a400 nid=0x7a03 in Object.wait()  [0x000000016e35e000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.14/Native Method)
+	- waiting on <0x000000052f802f40> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:155)
+	- locked <0x000000052f802f40> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:176)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@17.0.14/Finalizer.java:172)
+
+"Signal Dispatcher" #4 daemon prio=9 os_prio=31 cpu=0.11ms elapsed=232.25s allocated=528B defined_classes=0 tid=0x000000014c811200 nid=0x7103 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #5 daemon prio=9 os_prio=31 cpu=0.02ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014c811800 nid=0x6103 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #6 daemon prio=9 os_prio=31 cpu=13.82ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014c813600 nid=0x6303 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #7 daemon prio=9 os_prio=31 cpu=2.07ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014d00a600 nid=0x6e03 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #10 daemon prio=9 os_prio=31 cpu=2.47ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014c813c00 nid=0x6c03 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Sweeper thread" #11 daemon prio=9 os_prio=31 cpu=0.02ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014d973800 nid=0x6503 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" #12 daemon prio=9 os_prio=31 cpu=0.02ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014c814c00 nid=0x6703 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #13 daemon prio=8 os_prio=31 cpu=0.26ms elapsed=232.25s allocated=0B defined_classes=0 tid=0x000000014c823000 nid=0x8103 in Object.wait()  [0x000000016f8ee000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.14/Native Method)
+	- waiting on <0x000000052f818470> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:155)
+	- locked <0x000000052f818470> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@17.0.14/CleanerImpl.java:140)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+	at jdk.internal.misc.InnocuousThread.run(java.base@17.0.14/InnocuousThread.java:162)
+
+"deadlock-thread-1" #14 prio=5 os_prio=31 cpu=4.71ms elapsed=232.25s allocated=28432B defined_classes=1 tid=0x000000014c815e00 nid=0x8203 waiting for monitor entry  [0x000000016fafa000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at DeadlockDemo.lambda$main$0(DeadlockDemo.java:12)
+	- waiting to lock <0x000000052f81a5a8> (a java.lang.Object)
+	- locked <0x000000052f81a598> (a java.lang.Object)
+	at DeadlockDemo$$Lambda$1/0x0000000301000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"deadlock-thread-2" #15 prio=5 os_prio=31 cpu=5.17ms elapsed=232.25s allocated=24264B defined_classes=1 tid=0x000000014c823600 nid=0x8403 waiting for monitor entry  [0x000000016fd06000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at DeadlockDemo.lambda$main$1(DeadlockDemo.java:22)
+	- waiting to lock <0x000000052f81a598> (a java.lang.Object)
+	- locked <0x000000052f81a5a8> (a java.lang.Object)
+	at DeadlockDemo$$Lambda$2/0x0000000301000c28.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"Attach Listener" #16 daemon prio=9 os_prio=31 cpu=0.71ms elapsed=208.85s allocated=0B defined_classes=0 tid=0x000000013d808800 nid=0x750b waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Periodic Task Thread" os_prio=31 cpu=69.64ms elapsed=232.25s tid=0x000000014c60bee0 nid=0x6a03 waiting on condition
+
+"vitals sampler thread" os_prio=31 cpu=3.66ms elapsed=232.25s tid=0x000000014c60ba10 nid=0x6803 runnable
+
+"VM Thread" os_prio=31 cpu=4.14ms elapsed=232.26s tid=0x000000013c60e1b0 nid=0x4803 runnable
+
+"G1 Service" os_prio=31 cpu=18.05ms elapsed=232.27s tid=0x000000013c60aa10 nid=0x4303 runnable
+
+"G1 Refine#0" os_prio=31 cpu=0.03ms elapsed=232.27s tid=0x000000013c60a170 nid=0x5403 runnable
+
+"G1 Conc#0" os_prio=31 cpu=0.03ms elapsed=232.27s tid=0x000000013c607ac0 nid=0x3403 runnable
+
+"G1 Main Marker" os_prio=31 cpu=0.03ms elapsed=232.27s tid=0x000000013c607230 nid=0x3203 runnable
+
+"GC Thread#0" os_prio=31 cpu=0.03ms elapsed=232.27s tid=0x000000013c606b80 nid=0x3703 runnable
+
+JNI global refs: 6, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"deadlock-thread-1":
+  waiting to lock monitor 0x0000600002244000 (object 0x000000052f81a5a8, a java.lang.Object),
+  which is held by "deadlock-thread-2"
+
+"deadlock-thread-2":
+  waiting to lock monitor 0x0000600002248000 (object 0x000000052f81a598, a java.lang.Object),
+  which is held by "deadlock-thread-1"
+
+Java stack information for the threads listed above:
+===================================================
+"deadlock-thread-1":
+	at DeadlockDemo.lambda$main$0(DeadlockDemo.java:12)
+	- waiting to lock <0x000000052f81a5a8> (a java.lang.Object)
+	- locked <0x000000052f81a598> (a java.lang.Object)
+	at DeadlockDemo$$Lambda$1/0x0000000301000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+"deadlock-thread-2":
+	at DeadlockDemo.lambda$main$1(DeadlockDemo.java:22)
+	- waiting to lock <0x000000052f81a598> (a java.lang.Object)
+	- locked <0x000000052f81a5a8> (a java.lang.Object)
+	at DeadlockDemo$$Lambda$2/0x0000000301000c28.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+Found 1 deadlock.
