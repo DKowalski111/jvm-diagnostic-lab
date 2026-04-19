@@ -1,0 +1,203 @@
+Full thread dump OpenJDK 64-Bit Server VM (17.0.14+7-LTS mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x0000600002f94200, length=22, elements={
+0x000000015680f400, 0x000000013d008200, 0x000000013d00aa00, 0x000000013d00ca00,
+0x000000013d00d000, 0x000000013d00d600, 0x000000013d00dc00, 0x000000013d00e200,
+0x000000013c8f6a00, 0x000000013d019200, 0x000000013d01b200, 0x000000013c8f5800,
+0x000000013c8f5e00, 0x000000013c8fa200, 0x000000013c8fa800, 0x000000013c8fae00,
+0x000000013c8fb400, 0x000000013c8fba00, 0x000000015400be00, 0x000000015700a400,
+0x0000000157008800, 0x000000013c8fc000
+}
+
+"main" #1 prio=5 os_prio=31 cpu=23.33ms elapsed=13.77s allocated=319K defined_classes=24 tid=0x000000015680f400 nid=0x2103 waiting on condition  [0x000000016b326000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.14/Native Method)
+	at FutureStarvationDemo.main(FutureStarvationDemo.java:15)
+
+"Reference Handler" #2 daemon prio=10 os_prio=31 cpu=0.06ms elapsed=13.77s allocated=0B defined_classes=0 tid=0x000000013d008200 nid=0x7a03 waiting on condition  [0x000000016c17a000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@17.0.14/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@17.0.14/Reference.java:253)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@17.0.14/Reference.java:215)
+
+"Finalizer" #3 daemon prio=8 os_prio=31 cpu=0.08ms elapsed=13.76s allocated=32B defined_classes=0 tid=0x000000013d00aa00 nid=0x7803 in Object.wait()  [0x000000016c386000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.14/Native Method)
+	- waiting on <0x000000052f802f40> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:155)
+	- locked <0x000000052f802f40> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:176)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@17.0.14/Finalizer.java:172)
+
+"Signal Dispatcher" #4 daemon prio=9 os_prio=31 cpu=0.11ms elapsed=13.76s allocated=528B defined_classes=0 tid=0x000000013d00ca00 nid=0x7203 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #5 daemon prio=9 os_prio=31 cpu=0.02ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d00d000 nid=0x6203 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #6 daemon prio=9 os_prio=31 cpu=1.00ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d00d600 nid=0x6303 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #7 daemon prio=9 os_prio=31 cpu=1.58ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d00dc00 nid=0x6e03 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #10 daemon prio=9 os_prio=31 cpu=5.67ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d00e200 nid=0x6403 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Sweeper thread" #11 daemon prio=9 os_prio=31 cpu=0.02ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013c8f6a00 nid=0x6c03 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Notification Thread" #12 daemon prio=9 os_prio=31 cpu=0.03ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d019200 nid=0x6b03 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #13 daemon prio=8 os_prio=31 cpu=0.04ms elapsed=13.76s allocated=0B defined_classes=0 tid=0x000000013d01b200 nid=0x8103 in Object.wait()  [0x000000016d916000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait(java.base@17.0.14/Native Method)
+	- waiting on <0x000000052f8184f0> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(java.base@17.0.14/ReferenceQueue.java:155)
+	- locked <0x000000052f8184f0> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@17.0.14/CleanerImpl.java:140)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+	at jdk.internal.misc.InnocuousThread.run(java.base@17.0.14/InnocuousThread.java:162)
+
+"request-1" #14 prio=5 os_prio=31 cpu=0.80ms elapsed=13.75s allocated=10568B defined_classes=2 tid=0x000000013c8f5800 nid=0xa803 waiting on condition  [0x000000016db22000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052f94a150> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-2" #15 prio=5 os_prio=31 cpu=0.71ms elapsed=13.75s allocated=9608B defined_classes=1 tid=0x000000013c8f5e00 nid=0xa703 waiting on condition  [0x000000016dd2e000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052f9eda78> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-3" #16 prio=5 os_prio=31 cpu=0.68ms elapsed=13.75s allocated=9688B defined_classes=1 tid=0x000000013c8fa200 nid=0xa503 waiting on condition  [0x000000016df3a000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fa91750> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-4" #17 prio=5 os_prio=31 cpu=0.77ms elapsed=13.75s allocated=9144B defined_classes=1 tid=0x000000013c8fa800 nid=0xa403 waiting on condition  [0x000000016e146000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fb35318> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-5" #18 prio=5 os_prio=31 cpu=0.66ms elapsed=13.75s allocated=9040B defined_classes=3 tid=0x000000013c8fae00 nid=0xa203 waiting on condition  [0x000000016e352000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fc7ca48> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-6" #19 prio=5 os_prio=31 cpu=1.04ms elapsed=13.75s allocated=14648B defined_classes=6 tid=0x000000013c8fb400 nid=0x8503 waiting on condition  [0x000000016e55e000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fbda3a8> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-7" #20 prio=5 os_prio=31 cpu=0.58ms elapsed=13.75s allocated=8688B defined_classes=1 tid=0x000000013c8fba00 nid=0x8603 waiting on condition  [0x000000016e76a000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fd207d0> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"request-8" #21 prio=5 os_prio=31 cpu=0.47ms elapsed=13.75s allocated=9368B defined_classes=1 tid=0x000000015400be00 nid=0x9f03 waiting on condition  [0x000000016e976000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@17.0.14/Native Method)
+	- parking to wait for  <0x000000052fdc4558> (a java.util.concurrent.FutureTask)
+	at java.util.concurrent.locks.LockSupport.park(java.base@17.0.14/LockSupport.java:211)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@17.0.14/FutureTask.java:447)
+	at java.util.concurrent.FutureTask.get(java.base@17.0.14/FutureTask.java:190)
+	at FutureStarvationDemo.handleRequest(FutureStarvationDemo.java:21)
+	at FutureStarvationDemo.lambda$main$0(FutureStarvationDemo.java:11)
+	at FutureStarvationDemo$$Lambda$1/0x0000008001000a08.run(Unknown Source)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"pool-1-thread-1" #22 prio=5 os_prio=31 cpu=0.09ms elapsed=13.75s allocated=1152B defined_classes=0 tid=0x000000015700a400 nid=0x9e03 waiting on condition  [0x000000016eb82000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.14/Native Method)
+	at FutureStarvationDemo.slowTask(FutureStarvationDemo.java:30)
+	at FutureStarvationDemo.lambda$handleRequest$1(FutureStarvationDemo.java:20)
+	at FutureStarvationDemo$$Lambda$7/0x0000008001002c40.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@17.0.14/FutureTask.java:264)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@17.0.14/ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@17.0.14/ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"pool-1-thread-2" #23 prio=5 os_prio=31 cpu=0.12ms elapsed=13.75s allocated=0B defined_classes=0 tid=0x0000000157008800 nid=0x8803 waiting on condition  [0x000000016ed8e000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(java.base@17.0.14/Native Method)
+	at FutureStarvationDemo.slowTask(FutureStarvationDemo.java:30)
+	at FutureStarvationDemo.lambda$handleRequest$1(FutureStarvationDemo.java:20)
+	at FutureStarvationDemo$$Lambda$7/0x0000008001002c40.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@17.0.14/FutureTask.java:264)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@17.0.14/ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@17.0.14/ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(java.base@17.0.14/Thread.java:840)
+
+"Attach Listener" #24 daemon prio=9 os_prio=31 cpu=0.36ms elapsed=0.11s allocated=0B defined_classes=0 tid=0x000000013c8fc000 nid=0x5f0b waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"VM Periodic Task Thread" os_prio=31 cpu=5.04ms elapsed=13.76s tid=0x000000013c30be80 nid=0x6903 waiting on condition
+
+"vitals sampler thread" os_prio=31 cpu=0.24ms elapsed=13.76s tid=0x000000013c30b9b0 nid=0x6703 runnable
+
+"VM Thread" os_prio=31 cpu=0.57ms elapsed=13.77s tid=0x000000015660f1f0 nid=0x4d03 runnable
+
+"G1 Service" os_prio=31 cpu=1.32ms elapsed=13.77s tid=0x000000015660bb60 nid=0x5303 runnable
+
+"G1 Refine#0" os_prio=31 cpu=0.03ms elapsed=13.77s tid=0x0000000156706260 nid=0x5403 runnable
+
+"G1 Conc#0" os_prio=31 cpu=0.03ms elapsed=13.77s tid=0x000000015660b2f0 nid=0x3503 runnable
+
+"G1 Main Marker" os_prio=31 cpu=0.03ms elapsed=13.77s tid=0x000000015660aa60 nid=0x3703 runnable
+
+"GC Thread#0" os_prio=31 cpu=0.03ms elapsed=13.77s tid=0x000000015660a3b0 nid=0x3903 runnable
+
+JNI global refs: 6, weak refs: 0
